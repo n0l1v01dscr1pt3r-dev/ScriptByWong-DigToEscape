@@ -1,0 +1,95 @@
+--CREATING A WINDOW
+
+local Window = Rayfield:CreateWindow({
+   Name = "Just a normal Ui",
+   Icon = 0, -- Icon in Topbar. Can use Lucide Icons (string) or Roblox Image (number). 0 to use no icon (default).
+   LoadingTitle = ""Join The <color=blue>Discord</color>"",
+   LoadingSubtitle = "by Wong(Of course)",
+   ShowText = "Rayfield", -- for mobile users to unhide rayfield, change if you'd like
+   Theme = "Default", -- Check https://docs.sirius.menu/rayfield/configuration/themes
+
+   ToggleUIKeybind = "K", -- The keybind to toggle the UI visibility (string like "K" or Enum.KeyCod
+   DisableBuildWarnings = false, -- Prevents Rayfield from warning when the script has a version mismatch with the interface
+
+   ConfigurationSaving = {
+     Enabled = true,
+      FolderName = nil, -- Create a custom fol
+      FileName = "The roaring papyrus"
+   },
+
+   Discord = {
+      Enabled = false, -- Prompt the user to join your Discord server if their executor supports it
+      Invite = "noinvitelink", -- The Discord invite code, do not include discord.gg/. E.g. discord.gg/ ABCD would be ABCD
+      RememberJoins = true 
+   },
+
+   KeySystem = True, 
+   KeySettings = {
+      Title = "Password",
+      Subtitle = "Verify Yourself,Who tf r u?",
+      Note = "Ask Wong",
+      FileName = "The Jevil"
+      SaveKey = true, 
+      GrabKeyFromSite = false, 
+      Key = {"JevilCool"}
+   }
+})
+
+task.wait(2)
+
+local args = {
+    [1] = "Notification",
+    [2] = "Enjoy The <color=Yellow>Script</color>",
+    [3] = game:GetService("ReplicatedStorage").Assets.Sfx.Avail,
+    [4] = 3
+}
+
+game:GetService("ReplicatedStorage").Events.GameBindable:Fire(unpack(args))
+
+task.wait(2)
+
+local args = {
+    [1] = "Notification",
+    [2] = "Also Join The <color=Blue>Discord</color>"
+    [3] = game:GetService("ReplicatedStorage").Assets.Sfx.Avail,
+    [4] = 3
+}
+
+game:GetService("ReplicatedStorage").Events.GameBindable:Fire(unpack(args))
+
+---CREATING A TAB
+local Tab = Window:CreateTab("Food/Item", 4483362458) -- Title, Image
+
+---CREATING A BUTTON
+local Button = Tab:CreateButton({
+   Name = "Get 1 Random Item/Food",
+   Callback = function()
+ local args = {
+    [1] = "OpenFreeChest"
+}
+
+game:GetService("ReplicatedStorage").Events.GameEvent:FireServer(unpack(args))
+
+   end,
+})
+
+---CREATING A TOGGLE
+local Toggle = Tab:CreateToggle({
+   Name = "Continuously Get a random Item/food",
+   CurrentValue = false,
+   Flag = "T1", -- A flag is the identifier for the configuration file, make sure every element has a different flag if you're using configuration saving to ensure no overlaps
+   Callback = function(Value)
+while true do
+
+ local args = {
+    [1] = "OpenFreeChest"
+}
+
+game:GetService("ReplicatedStorage").Events.GameEvent:FireServer(unpack(args))
+
+ task.wait(0.000001)
+end
+end,
+})
+
+
